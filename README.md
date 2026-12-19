@@ -129,21 +129,26 @@ make docker-run PORT=8000      # == docker build + docker run -p 8000:8000
 ```python
 class Invitation(FSMModelMixin, ConcurrentTransitionMixin, models.Model):
     # protected=True — прямое присваивание invitation.state = "sent" запрещено
-    state = FSMField("Статус", default=InvitationState.DRAFT,
-                     choices=InvitationState.choices, protected=True, db_index=True)
+    state = FSMField(
+        "Статус",
+        default=InvitationState.DRAFT,
+        choices=InvitationState.choices,
+        protected=True,
+        db_index=True,
+    )
 
     @transition(
         field=state,
         source=InvitationState.DRAFT,
         target=InvitationState.SENT,
-        conditions=[this.event_not_started],      # guard + человекочитаемая причина
-        permission=this.can_manage,               # проверка прав на объекте
-        on_error=InvitationState.FAILED,          # сбой доставки -> аварийный статус
+        conditions=[this.event_not_started],  # guard + человекочитаемая причина
+        permission=this.can_manage,  # проверка прав на объекте
+        on_error=InvitationState.FAILED,  # сбой доставки -> аварийный статус
         label="Отправить",
     )
     def send(self) -> None:
         self.delivery_error = ""
-        deliver_invitation(self)                  # может бросить DeliveryError
+        deliver_invitation(self)  # может бросить DeliveryError
         self.sent_at = timezone.now()
 
     def event_not_started(self) -> State.CONDITION:
