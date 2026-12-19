@@ -1,0 +1,649 @@
+{
+  "nodes": [
+    {
+      "value": "draft",
+      "label": "Черновик"
+    },
+    {
+      "value": "sent",
+      "label": "Отправлено"
+    },
+    {
+      "value": "viewed",
+      "label": "Просмотрено"
+    },
+    {
+      "value": "accepted",
+      "label": "Принято"
+    },
+    {
+      "value": "declined",
+      "label": "Отклонено"
+    },
+    {
+      "value": "expired",
+      "label": "Просрочено"
+    },
+    {
+      "value": "cancelled",
+      "label": "Отменено"
+    },
+    {
+      "value": "failed",
+      "label": "Ошибка доставки"
+    }
+  ],
+  "edges": [
+    {
+      "transition": "decline",
+      "label": "Отклонить",
+      "source": "accepted",
+      "target": "declined",
+      "self_loop": false
+    },
+    {
+      "transition": "withdraw",
+      "label": "Отозвать согласие",
+      "source": "accepted",
+      "target": "viewed",
+      "self_loop": false
+    },
+    {
+      "transition": "accept",
+      "label": "Принять",
+      "source": "declined",
+      "target": "accepted",
+      "self_loop": false
+    },
+    {
+      "transition": "cancel",
+      "label": "Отменить",
+      "source": "declined",
+      "target": "cancelled",
+      "self_loop": false
+    },
+    {
+      "transition": "expire",
+      "label": "Просрочить",
+      "source": "declined",
+      "target": "expired",
+      "self_loop": false
+    },
+    {
+      "transition": "cancel",
+      "label": "Отменить",
+      "source": "draft",
+      "target": "cancelled",
+      "self_loop": false
+    },
+    {
+      "transition": "send",
+      "label": "Отправить",
+      "source": "draft",
+      "target": "sent",
+      "self_loop": false
+    },
+    {
+      "transition": "send",
+      "label": "Отправить (on_error)",
+      "source": "draft",
+      "target": "failed",
+      "self_loop": false,
+      "on_error": true
+    },
+    {
+      "transition": "cancel",
+      "label": "Отменить",
+      "source": "failed",
+      "target": "cancelled",
+      "self_loop": false
+    },
+    {
+      "transition": "retry_send",
+      "label": "Повторить отправку",
+      "source": "failed",
+      "target": "sent",
+      "self_loop": false
+    },
+    {
+      "transition": "retry_send",
+      "label": "Повторить отправку (on_error)",
+      "source": "failed",
+      "target": "failed",
+      "self_loop": true,
+      "on_error": true
+    },
+    {
+      "transition": "cancel",
+      "label": "Отменить",
+      "source": "sent",
+      "target": "cancelled",
+      "self_loop": false
+    },
+    {
+      "transition": "decline",
+      "label": "Отклонить",
+      "source": "sent",
+      "target": "declined",
+      "self_loop": false
+    },
+    {
+      "transition": "expire",
+      "label": "Просрочить",
+      "source": "sent",
+      "target": "expired",
+      "self_loop": false
+    },
+    {
+      "transition": "mark_viewed",
+      "label": "Гость открыл",
+      "source": "sent",
+      "target": "viewed",
+      "self_loop": false
+    },
+    {
+      "transition": "remind",
+      "label": "Напомнить",
+      "source": "sent",
+      "target": "sent",
+      "self_loop": true
+    },
+    {
+      "transition": "accept",
+      "label": "Принять",
+      "source": "viewed",
+      "target": "accepted",
+      "self_loop": false
+    },
+    {
+      "transition": "cancel",
+      "label": "Отменить",
+      "source": "viewed",
+      "target": "cancelled",
+      "self_loop": false
+    },
+    {
+      "transition": "decline",
+      "label": "Отклонить",
+      "source": "viewed",
+      "target": "declined",
+      "self_loop": false
+    },
+    {
+      "transition": "expire",
+      "label": "Просрочить",
+      "source": "viewed",
+      "target": "expired",
+      "self_loop": false
+    },
+    {
+      "transition": "remind",
+      "label": "Напомнить",
+      "source": "viewed",
+      "target": "viewed",
+      "self_loop": true
+    }
+  ],
+  "outgoing": {
+    "draft": [
+      {
+        "transition": "cancel",
+        "label": "Отменить",
+        "source": "draft",
+        "target": "cancelled",
+        "self_loop": false
+      },
+      {
+        "transition": "send",
+        "label": "Отправить",
+        "source": "draft",
+        "target": "sent",
+        "self_loop": false
+      }
+    ],
+    "sent": [
+      {
+        "transition": "cancel",
+        "label": "Отменить",
+        "source": "sent",
+        "target": "cancelled",
+        "self_loop": false
+      },
+      {
+        "transition": "decline",
+        "label": "Отклонить",
+        "source": "sent",
+        "target": "declined",
+        "self_loop": false
+      },
+      {
+        "transition": "expire",
+        "label": "Просрочить",
+        "source": "sent",
+        "target": "expired",
+        "self_loop": false
+      },
+      {
+        "transition": "mark_viewed",
+        "label": "Гость открыл",
+        "source": "sent",
+        "target": "viewed",
+        "self_loop": false
+      },
+      {
+        "transition": "remind",
+        "label": "Напомнить",
+        "source": "sent",
+        "target": "sent",
+        "self_loop": true
+      }
+    ],
+    "viewed": [
+      {
+        "transition": "accept",
+        "label": "Принять",
+        "source": "viewed",
+        "target": "accepted",
+        "self_loop": false
+      },
+      {
+        "transition": "cancel",
+        "label": "Отменить",
+        "source": "viewed",
+        "target": "cancelled",
+        "self_loop": false
+      },
+      {
+        "transition": "decline",
+        "label": "Отклонить",
+        "source": "viewed",
+        "target": "declined",
+        "self_loop": false
+      },
+      {
+        "transition": "expire",
+        "label": "Просрочить",
+        "source": "viewed",
+        "target": "expired",
+        "self_loop": false
+      },
+      {
+        "transition": "remind",
+        "label": "Напомнить",
+        "source": "viewed",
+        "target": "viewed",
+        "self_loop": true
+      }
+    ],
+    "accepted": [
+      {
+        "transition": "decline",
+        "label": "Отклонить",
+        "source": "accepted",
+        "target": "declined",
+        "self_loop": false
+      },
+      {
+        "transition": "withdraw",
+        "label": "Отозвать согласие",
+        "source": "accepted",
+        "target": "viewed",
+        "self_loop": false
+      }
+    ],
+    "declined": [
+      {
+        "transition": "accept",
+        "label": "Принять",
+        "source": "declined",
+        "target": "accepted",
+        "self_loop": false
+      },
+      {
+        "transition": "cancel",
+        "label": "Отменить",
+        "source": "declined",
+        "target": "cancelled",
+        "self_loop": false
+      },
+      {
+        "transition": "expire",
+        "label": "Просрочить",
+        "source": "declined",
+        "target": "expired",
+        "self_loop": false
+      }
+    ],
+    "expired": [],
+    "cancelled": [],
+    "failed": [
+      {
+        "transition": "cancel",
+        "label": "Отменить",
+        "source": "failed",
+        "target": "cancelled",
+        "self_loop": false
+      },
+      {
+        "transition": "retry_send",
+        "label": "Повторить отправку",
+        "source": "failed",
+        "target": "sent",
+        "self_loop": false
+      }
+    ]
+  },
+  "transitions": [
+    {
+      "name": "decline",
+      "label": "Отклонить",
+      "source": "accepted",
+      "targets": [
+        "declined"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [
+        {
+          "name": "event_not_started",
+          "description": "Событие ещё не началось"
+        }
+      ],
+      "permission": "любой аутентифицированный пользователь",
+      "payload_fields": [
+        "reason"
+      ]
+    },
+    {
+      "name": "withdraw",
+      "label": "Отозвать согласие",
+      "source": "accepted",
+      "targets": [
+        "viewed"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [],
+      "permission": "любой аутентифицированный пользователь",
+      "payload_fields": []
+    },
+    {
+      "name": "accept",
+      "label": "Принять",
+      "source": "declined",
+      "targets": [
+        "accepted"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [
+        {
+          "name": "event_not_started",
+          "description": "Событие ещё не началось"
+        },
+        {
+          "name": "has_free_seats",
+          "description": "На событии есть свободные места"
+        }
+      ],
+      "permission": "любой аутентифицированный пользователь",
+      "payload_fields": []
+    },
+    {
+      "name": "cancel",
+      "label": "Отменить",
+      "source": "declined",
+      "targets": [
+        "cancelled"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [],
+      "permission": "Django-permission «invitations.can_cancel_invitation»",
+      "payload_fields": []
+    },
+    {
+      "name": "expire",
+      "label": "Просрочить",
+      "source": "declined",
+      "targets": [
+        "expired"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [
+        {
+          "name": "is_overdue",
+          "description": "Срок ответа истёк"
+        }
+      ],
+      "permission": "can_manage(user) — Организатор: staff или право отменять приглашения.",
+      "payload_fields": []
+    },
+    {
+      "name": "cancel",
+      "label": "Отменить",
+      "source": "draft",
+      "targets": [
+        "cancelled"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [],
+      "permission": "Django-permission «invitations.can_cancel_invitation»",
+      "payload_fields": []
+    },
+    {
+      "name": "send",
+      "label": "Отправить",
+      "source": "draft",
+      "targets": [
+        "sent"
+      ],
+      "target_kind": "static",
+      "on_error": "failed",
+      "conditions": [
+        {
+          "name": "event_not_started",
+          "description": "Событие ещё не началось"
+        }
+      ],
+      "permission": "can_manage(user) — Организатор: staff или право отменять приглашения.",
+      "payload_fields": []
+    },
+    {
+      "name": "cancel",
+      "label": "Отменить",
+      "source": "failed",
+      "targets": [
+        "cancelled"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [],
+      "permission": "Django-permission «invitations.can_cancel_invitation»",
+      "payload_fields": []
+    },
+    {
+      "name": "retry_send",
+      "label": "Повторить отправку",
+      "source": "failed",
+      "targets": [
+        "sent"
+      ],
+      "target_kind": "static",
+      "on_error": "failed",
+      "conditions": [
+        {
+          "name": "event_not_started",
+          "description": "Событие ещё не началось"
+        }
+      ],
+      "permission": "can_manage(user) — Организатор: staff или право отменять приглашения.",
+      "payload_fields": []
+    },
+    {
+      "name": "cancel",
+      "label": "Отменить",
+      "source": "sent",
+      "targets": [
+        "cancelled"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [],
+      "permission": "Django-permission «invitations.can_cancel_invitation»",
+      "payload_fields": []
+    },
+    {
+      "name": "decline",
+      "label": "Отклонить",
+      "source": "sent",
+      "targets": [
+        "declined"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [
+        {
+          "name": "event_not_started",
+          "description": "Событие ещё не началось"
+        }
+      ],
+      "permission": "любой аутентифицированный пользователь",
+      "payload_fields": [
+        "reason"
+      ]
+    },
+    {
+      "name": "expire",
+      "label": "Просрочить",
+      "source": "sent",
+      "targets": [
+        "expired"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [
+        {
+          "name": "is_overdue",
+          "description": "Срок ответа истёк"
+        }
+      ],
+      "permission": "can_manage(user) — Организатор: staff или право отменять приглашения.",
+      "payload_fields": []
+    },
+    {
+      "name": "mark_viewed",
+      "label": "Гость открыл",
+      "source": "sent",
+      "targets": [
+        "viewed"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [],
+      "permission": "любой аутентифицированный пользователь",
+      "payload_fields": []
+    },
+    {
+      "name": "remind",
+      "label": "Напомнить",
+      "source": "sent",
+      "targets": [
+        "sent"
+      ],
+      "target_kind": "return_value",
+      "on_error": null,
+      "conditions": [],
+      "permission": "can_manage(user) — Организатор: staff или право отменять приглашения.",
+      "payload_fields": []
+    },
+    {
+      "name": "accept",
+      "label": "Принять",
+      "source": "viewed",
+      "targets": [
+        "accepted"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [
+        {
+          "name": "event_not_started",
+          "description": "Событие ещё не началось"
+        },
+        {
+          "name": "has_free_seats",
+          "description": "На событии есть свободные места"
+        }
+      ],
+      "permission": "любой аутентифицированный пользователь",
+      "payload_fields": []
+    },
+    {
+      "name": "cancel",
+      "label": "Отменить",
+      "source": "viewed",
+      "targets": [
+        "cancelled"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [],
+      "permission": "Django-permission «invitations.can_cancel_invitation»",
+      "payload_fields": []
+    },
+    {
+      "name": "decline",
+      "label": "Отклонить",
+      "source": "viewed",
+      "targets": [
+        "declined"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [
+        {
+          "name": "event_not_started",
+          "description": "Событие ещё не началось"
+        }
+      ],
+      "permission": "любой аутентифицированный пользователь",
+      "payload_fields": [
+        "reason"
+      ]
+    },
+    {
+      "name": "expire",
+      "label": "Просрочить",
+      "source": "viewed",
+      "targets": [
+        "expired"
+      ],
+      "target_kind": "static",
+      "on_error": null,
+      "conditions": [
+        {
+          "name": "is_overdue",
+          "description": "Срок ответа истёк"
+        }
+      ],
+      "permission": "can_manage(user) — Организатор: staff или право отменять приглашения.",
+      "payload_fields": []
+    },
+    {
+      "name": "remind",
+      "label": "Напомнить",
+      "source": "viewed",
+      "targets": [
+        "viewed"
+      ],
+      "target_kind": "return_value",
+      "on_error": null,
+      "conditions": [],
+      "permission": "can_manage(user) — Организатор: staff или право отменять приглашения.",
+      "payload_fields": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[project]
+name = "fsm-invitation-demo"
+version = "0.1.0"
+description = "Прототип конечного автомата статусов приглашения на Django + django-fsm + DRF"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["migrations", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = [
+    "E501",   # длинные строки с русскими подписями читабельнее без переносов
+    "SIM108", # тернарник не всегда лучше if/else
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["config", "invitations"]
+
+[tool.ruff.lint.per-file-ignores]
+"invitations/tests/*" = ["B018"]
+"invitations/models.py" = ["B009"]

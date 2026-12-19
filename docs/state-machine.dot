@@ -1,0 +1,37 @@
+digraph invitation_fsm {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=11, bgcolor="transparent", nodesep=0.4, ranksep=0.75, pad=0.3];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, fontcolor="white", color="#00000022"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#94a3b8", fontcolor="#334155", arrowsize=0.85];
+
+  __start__ [shape=point, width=0.16, color="#111827", fillcolor="#111827"];
+  "draft" [label="Черновик", fillcolor="#6b7280", peripheries=1];
+  "sent" [label="Отправлено", fillcolor="#2563eb", peripheries=1];
+  "viewed" [label="Просмотрено", fillcolor="#7c3aed", peripheries=1];
+  "accepted" [label="Принято", fillcolor="#16a34a", peripheries=1];
+  "declined" [label="Отклонено", fillcolor="#dc2626", peripheries=1];
+  "expired" [label="Просрочено", fillcolor="#a16207", peripheries=2];
+  "cancelled" [label="Отменено", fillcolor="#374151", peripheries=2];
+  "failed" [label="Ошибка доставки", fillcolor="#ea580c", peripheries=1];
+  __start__ -> "draft" [arrowhead=none, color="#111827"];
+  "accepted" -> "declined" [label="Отклонить\ndecline()"];
+  "accepted" -> "viewed" [label="Отозвать согласие\nwithdraw()"];
+  "declined" -> "accepted" [label="Принять\naccept()"];
+  "declined" -> "cancelled" [label="Отменить\ncancel()"];
+  "declined" -> "expired" [label="Просрочить\nexpire()"];
+  "draft" -> "cancelled" [label="Отменить\ncancel()"];
+  "draft" -> "sent" [label="Отправить\nsend()"];
+  "draft" -> "failed" [style=dashed, color="#dc2626", fontcolor="#dc2626", label="on_error"];
+  "failed" -> "cancelled" [label="Отменить\ncancel()"];
+  "failed" -> "sent" [label="Повторить отправку\nretry_send()"];
+  "failed" -> "failed" [style=dashed, color="#dc2626", fontcolor="#dc2626", label="on_error"];
+  "sent" -> "cancelled" [label="Отменить\ncancel()"];
+  "sent" -> "declined" [label="Отклонить\ndecline()"];
+  "sent" -> "expired" [label="Просрочить\nexpire()"];
+  "sent" -> "viewed" [label="Гость открыл\nmark_viewed()"];
+  "sent" -> "sent" [label="Напомнить\nremind()"];
+  "viewed" -> "accepted" [label="Принять\naccept()"];
+  "viewed" -> "cancelled" [label="Отменить\ncancel()"];
+  "viewed" -> "declined" [label="Отклонить\ndecline()"];
+  "viewed" -> "expired" [label="Просрочить\nexpire()"];
+  "viewed" -> "viewed" [label="Напомнить\nremind()"];
+}

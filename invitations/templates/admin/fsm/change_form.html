@@ -1,0 +1,58 @@
+{% extends "admin/change_form.html" %}
+{% load static %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'invitations/fsm_admin.css' %}">
+{% endblock %}
+
+{% block submit_buttons_bottom %}
+  {{ block.super }}
+
+  {% if original %}
+    <div class="fsm-panel">
+      <h2>Конечный автомат · текущий статус: <span class="fsm-badge fsm-badge--{{ original.state }}">{{ fsm_state }}</span></h2>
+      <p class="help">
+        Кнопки вызывают transition-методы модели. django-fsm сам проверяет исходный
+        статус, условия и права пользователя, поэтому недоступные переходы показаны с причиной.
+      </p>
+
+      {% if fsm_transitions %}
+        <div class="fsm-buttons">
+          {% for item in fsm_transitions %}
+            {% if item.allowed %}
+              <button type="submit" name="{{ fsm_transition_input }}" value="{{ item.name }}"
+                      class="button fsm-btn fsm-btn--{{ item.targets.0|default:'noop' }}"
+                      title="{{ item.name }}(){% if item.target_labels %} → {{ item.target_labels|join:' / ' }}{% endif %}">
+                {{ item.label }}{% if item.target_labels %} → {{ item.target_labels|join:" / " }}{% endif %}
+              </button>
+            {% else %}
+              <button type="button" class="button fsm-btn fsm-btn--blocked" disabled
+                      title="{{ item.reason }}">
+                {{ item.label }}
+              </button>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="fsm-extra">
+          <label for="fsm-reason">Причина (используется переходом «Отклонить»):</label>
+          <input type="text" id="fsm-reason" name="reason" maxlength="300"
+                 placeholder="например: командировка">
+        </div>
+
+        {% for item in fsm_transitions %}
+          {% if not item.allowed %}
+            <p class="fsm-hint">⚠ {{ item.label }}: {{ item.reason }}</p>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <p>Из этого статуса исходящих переходов нет — состояние терминальное.</p>
+      {% endif %}
+
+      <p class="fsm-chart-link">
+        <a href="{{ fsm_chart_url }}" target="_blank" rel="noopener">Диаграмма состояний (SVG)</a>
+      </p>
+    </div>
+  {% endif %}
+{% endblock %}

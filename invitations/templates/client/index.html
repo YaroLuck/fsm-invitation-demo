@@ -1,0 +1,104 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Приглашения · демо конечного автомата на django-fsm</title>
+    <link rel="stylesheet" href="{% static 'client/styles.css' %}">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__title">
+        <h1>Приглашения</h1>
+        <p class="subtitle">
+          прототип конечного автомата на <code>django-fsm</code> + DRF ·
+          клиент не знает правил процесса, он спрашивает доступные переходы у API
+        </p>
+      </div>
+      <div class="topbar__session" id="session"></div>
+    </header>
+
+    <main class="layout">
+      <section class="card card--diagram">
+        <h2>Диаграмма состояний</h2>
+        <p class="muted">
+          Сгенерирована из кода модели (<code>django_fsm.chart</code> + graphviz).
+          <a href="/api/chart.dot" target="_blank" rel="noopener">DOT</a> ·
+          <a href="/api/chart/" target="_blank" rel="noopener">JSON</a>
+        </p>
+        <div class="diagram" id="diagram">загрузка…</div>
+      </section>
+
+      <section class="card card--stats">
+        <h2>Статусы</h2>
+        <div id="stats" class="stats"></div>
+      </section>
+
+      <section class="card card--create">
+        <h2>Новое приглашение</h2>
+        <form id="create-form" class="form">
+          <label>Событие
+            <select name="event" id="event-select" required></select>
+          </label>
+          <label>Гость
+            <input name="guest_name" required maxlength="120" placeholder="Иван Петров">
+          </label>
+          <label>Эл. почта
+            <input name="guest_email" type="email" required placeholder="ivan@example.com">
+          </label>
+          <label>Текст
+            <textarea name="message" rows="2" placeholder="Будем рады видеть вас…"></textarea>
+          </label>
+          <div class="form__row">
+            <label>Ответить до (дней)
+              <input name="days" type="number" min="0" max="365" value="7">
+            </label>
+            <label class="checkbox">
+              <input name="simulate_delivery_failure" type="checkbox">
+              имитировать сбой доставки
+            </label>
+          </div>
+          <button type="submit" class="btn btn--primary">Создать черновик</button>
+          <p class="muted">Создаётся всегда в статусе «Черновик»: начальное состояние задаёт FSMField.</p>
+        </form>
+      </section>
+
+      <section class="card card--list">
+        <div class="list-header">
+          <h2>Приглашения</h2>
+          <div class="filters">
+            <select id="filter-state"><option value="">все статусы</option></select>
+            <input id="filter-search" type="search" placeholder="поиск по гостю">
+            <label class="checkbox">
+              <input id="filter-overdue" type="checkbox"> только просроченные
+            </label>
+            <button id="refresh" class="btn">Обновить</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="invitations">
+            <thead>
+              <tr>
+                <th>#</th><th>Гость</th><th>Событие</th><th>Статус</th>
+                <th>Ответить до</th><th>Переходы (из API)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card card--log">
+        <h2>Журнал переходов <span id="log-target" class="muted"></span></h2>
+        <p class="muted">
+          Пишется автоматически сигналом <code>post_transition</code> — бизнес-код про аудит не знает.
+        </p>
+        <div id="logs" class="logs">Выберите приглашение в таблице.</div>
+      </section>
+    </main>
+
+    <div id="toasts" class="toasts"></div>
+    <script src="{% static 'client/app.js' %}"></script>
+  </body>
+</html>

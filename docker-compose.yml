@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    image: fsm-invitation-demo:local
+    ports:
+      - "8000:8000"
+    environment:
+      DJANGO_DEBUG: "1"
+      DJANGO_ALLOWED_HOSTS: "*"
+      DEMO_SEED: "1"
+    volumes:
+      - db-data:/data
+
+volumes:
+  db-data:

@@ -1,0 +1,79 @@
+/* Стили FSM-панели и цветных бейджей статусов для Django-админки. */
+
+.fsm-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  background: #6b7280;
+}
+
+.fsm-badge--draft { background: #6b7280; }
+.fsm-badge--sent { background: #2563eb; }
+.fsm-badge--viewed { background: #7c3aed; }
+.fsm-badge--accepted { background: #16a34a; }
+.fsm-badge--declined { background: #dc2626; }
+.fsm-badge--expired { background: #a16207; }
+.fsm-badge--cancelled { background: #374151; }
+.fsm-badge--failed { background: #ea580c; }
+
+.fsm-panel {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border: 1px solid #d7d7e0;
+  border-radius: 10px;
+  background: #fbfbfd;
+}
+
+.fsm-panel h2 {
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 15px;
+  background: none;
+  color: #1f2937;
+}
+
+.fsm-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.fsm-btn {
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+  font-weight: 600;
+}
+
+.fsm-btn--blocked {
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.fsm-extra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.fsm-extra input {
+  padding: 6px 8px;
+  min-width: 260px;
+}
+
+.fsm-hint {
+  margin: 4px 0;
+  color: #92400e;
+  font-size: 12px;
+}
+
+.fsm-chart-link {
+  margin: 10px 0 0;
+}
