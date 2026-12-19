@@ -1,5 +1,12 @@
 # Конечный автомат статусов приглашения на Django + django-fsm
 
+[![CI](https://github.com/YaroLuck/fsm-invitation-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/YaroLuck/fsm-invitation-demo/actions/workflows/ci.yml)
+[![GitHub Pages](https://img.shields.io/badge/pages-документация%20автомата-1e3a8a)](https://yaroluck.github.io/fsm-invitation-demo/)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)
+![Django](https://img.shields.io/badge/Django-5.2%20LTS-092e20)
+![django-fsm](https://img.shields.io/badge/django--fsm-5.1-00b140)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Прототип, который показывает, как вести объект с несколькими статусами через
 специализированную библиотеку конечных автоматов, а не через `if/elif` в сервисах.
 
@@ -81,6 +88,20 @@ docker compose up --build      # http://localhost:8000
 ```bash
 make docker-run PORT=8000      # == docker build + docker run -p 8000:8000
 ```
+
+### Вариант 3 — готовый образ из GHCR
+
+CI публикует образ в GitHub Container Registry (теги `latest`, `main`, `sha-<rev>`,
+`v*`):
+
+```bash
+docker pull ghcr.io/yaroluck/fsm-invitation-demo:latest
+docker run -d -p 8000:8000 -e DJANGO_DEBUG=0 -e DJANGO_ALLOWED_HOSTS='*' \
+  ghcr.io/yaroluck/fsm-invitation-demo:latest
+```
+
+Первая публикация создаёт пакет приватным — чтобы `docker pull` работал без
+логина, переключите видимость пакета в *Public* (см. раздел про CI ниже).
 
 ### Что откроется
 
@@ -335,14 +356,18 @@ make check             # линт + тесты + проверка миграци
 Триггеры: push в `main`, теги `v*`, pull requests, ручной запуск.
 Concurrent-группа отменяет устаревшие прогоны.
 
-Что нужно сделать один раз в репозитории:
+Что уже настроено в этом репозитории (повторите то же в своём форке):
 
 1. **Settings → Actions → General → Workflow permissions** → *Read and write
-   permissions* (иначе пуш в GHCR не пройдёт).
-2. **Settings → Pages → Source** → *GitHub Actions*.
-3. После первого прогона образ появится в **Packages** репозитория; чтобы его
-   можно было `docker pull` без авторизации, в настройках пакета укажите
-   visibility *Public*.
+   permissions* — иначе пуш образа в GHCR не пройдёт (настроено через API).
+2. **Settings → Pages → Source** → *GitHub Actions* (настроено).
+3. После первого прогона образ появляется в **Packages**; чтобы его можно было
+   `docker pull` без авторизации, в настройках пакета включите visibility
+   *Public* — это делается только вручную, через веб-интерфейс пакета.
+
+Результаты: [прогоны Actions](https://github.com/YaroLuck/fsm-invitation-demo/actions/workflows/ci.yml) ·
+[документация на Pages](https://yaroluck.github.io/fsm-invitation-demo/) ·
+образ `ghcr.io/yaroluck/fsm-invitation-demo`.
 
 Локальный прогон того же сценария:
 
